@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>WorkMatch Brasil - Vagas em Todo o Território Nacional</title>
+<!-- Font Awesome 6 (ícones modernos) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f4fa 0%, #e9eef4 100%);
+    min-height: 100vh;
+}
+
+/* Header moderno com gradiente */
+header {
+    background: linear-gradient(105deg, #0b2b4d 0%, #0f3b60 100%);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "🌎";
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.08;
+    right: 10px;
+    bottom: -20px;
+    pointer-events: none;
+}
+
+header h1 {
+    font-size: 2rem;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+header h1 i {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 8px;
+    font-weight: 400;
+}
+
+/* container */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 24px;
+}
+
+/* Dashboard cards com animação e estilo moderno */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.box {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(0px);
+    padding: 24px 16px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 12px 24px -10px rgba(0,0,0,0.08);
+    transition: all 0.25s ease;
+    border: 1px solid rgba(255,255,255,0.6);
+    cursor: default;
+}
+
+.box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+}
+
+.box i {
+    font-size: 2.4rem;
+    color: #1e6fbf;
+    margin-bottom: 12px;
+}
+
+.box h2 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #0a2942;
+    margin: 8px 0 4px;
+}
+
+.box p {
+    color: #4b6b8f;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* Cards gerais */
+.card {
+    background: white;
+    border-radius: 28px;
+    margin-bottom: 28px;
+    padding: 26px 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+    border: 1px solid #eef2f8;
+}
+
+.card h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #0f2e46;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 5px solid #1e6fbf;
+    padding-left: 16px;
+}
+
+.card h2 i {
+    color: #1e6fbf;
+    font-size: 1.5rem;
+}
+
+/* inputs modernos */
+.input-group {
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: 500;
+    color: #2c4e6e;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 20px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background-color: #fefefe;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #1e6fbf;
+    box-shadow: 0 0 0 3px rgba(30,111,191,0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+button {
+    background: linear-gradient(95deg, #1565c0, #1e6fbf);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+button i {
+    font-size: 1.1rem;
+}
+
+button:hover {
+    background: linear-gradient(95deg, #0f4d92, #155799);
+    transform: scale(0.98);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+/* Vaga card moderna */
+.vaga {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-left: 6px solid #1e6fbf;
+    transition: all 0.2s;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    border: 1px solid #edf2f7;
+    border-left-width: 6px;
+}
+
+.vaga:hover {
+    background: #fafdff;
+    transform: translateX(4px);
+}
+
+.vaga h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0a2b41;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vaga p {
+    color: #2c5a7a;
+    margin: 6px 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vaga p i {
+    width: 20px;
+    color: #1e6fbf;
+}
+
+.vaga button {
+    width: auto;
+    margin-top: 14px;
+    padding: 10px 22px;
+    background: linear-gradient(95deg, #1e6fbf, #1f7bcb);
+    font-size: 0.85rem;
+    gap: 8px;
+}
+
+/* candidaturas área */
+.candidatura-item {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid #e2edf7;
+}
+
+.candidatura-nome {
+    font-weight: 600;
+    color: #0d3b5e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.candidatura-nome i {
+    color: #1e6fbf;
+}
+
+.candidatura-local {
+    font-size: 0.8rem;
+    background: #e9f0f9;
+    padding: 4px 12px;
+    border-radius: 30px;
+    color: #1a5c8c;
+}
+
+#minhasCandidaturas {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.vazio-candidaturas {
+    text-align: center;
+    color: #7c9bbc;
+    padding: 28px 10px;
+    font-style: italic;
+    background: #f9fcff;
+    border-radius: 24px;
+}
+
+/* status toast-like */
+#status {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #1f3e48;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 60px;
+    font-weight: 500;
+    z-index: 999;
+    transition: all 0.2s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+    background: rgba(15, 45, 70, 0.95);
+    font-size: 0.9rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+#status.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* badge região */
+.regiao-badge {
+    background: #ecfdf3;
+    color: #0f6e3f;
+    border-radius: 40px;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* responsivo */
+@media (max-width: 680px) {
+    .container {
+        padding: 20px 16px;
+    }
+    .card {
+        padding: 20px;
+    }
+    .dashboard {
+        gap: 12px;
+    }
+    .box h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* filtros de busca discretos */
+.busca-wrapper {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.busca-wrapper input {
+    flex: 2;
+    min-width: 180px;
+}
+
+.busca-wrapper button {
+    flex: 1;
+    min-width: 110px;
+}
+
+hr {
+    margin: 18px 0;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #cbdde9, transparent);
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <i class="fas fa-briefcase"></i> 
+        WorkMatch Brasil
+        <i class="fas fa-map-marker-alt" style="font-size: 1.6rem;"></i>
+    </h1>
+    <p><i class="fas fa-globe-americas"></i> Conectando talentos a oportunidades em todas as localidades do Brasil</p>
+</header>
+
+<div class="container">
+
+    <!-- DASHBOARD DINÂMICO -->
+    <div class="dashboard">
+        <div class="box">
+            <i class="fas fa-clipboard-list"></i>
+            <h2 id="totalVagas">0</h2>
+            <p>Vagas ativas</p>
+        </div>
+        <div class="box">
+            <i class="fas fa-pen-alt"></i>
+            <h2 id="candidaturas">0</h2>
+            <p>Candidaturas</p>
+        </div>
+        <div class="box">
+            <i class="fas fa-building"></i>
+            <h2 id="empresas">0</h2>
+            <p>Empresas Parceiras</p>
+        </div>
+        <div class="box">
+            <i class="fas fa-city"></i>
+            <h2 id="cidadesAtendidas">27</h2>
+            <p>Estados + DF</p>
+        </div>
+    </div>
+
+    <!-- PERFIL DO CANDIDATO -->
+    <div class="card">
+        <h2><i class="fas fa-user-circle"></i> Perfil do Candidato</h2>
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> Nome completo</label>
+            <input type="text" id="nome" placeholder="Ex: Ana Beatriz Souza">
+        </div>
+        <div class="input-group">
+            <label><i class="fas fa-envelope"></i> E-mail</label>
+            <input type="email" id="email" placeholder="seuemail@exemplo.com">
+        </div>
+        <div class="input-group">
+            <label><i class="fas fa-phone-alt"></i> Telefone (com DDD)</label>
+            <input type="text" id="telefone" placeholder="(11) 98765-4321">
+        </div>
+        <div class="input-group">
+            <label><i class="fas fa-map-pin"></i> Cidade / Estado (Brasil)</label>
+            <input type="text" id="localidade" placeholder="Ex: São Paulo - SP, Porto Alegre - RS, Brasília - DF">
+        </div>
+        <div class="input-group">
+            <label><i class="fas fa-file-alt"></i> Resumo profissional / Currículo</label>
+            <textarea id="curriculo" placeholder="Experiências, habilidades e objetivos profissionais..."></textarea>
+        </div>
+        <button onclick="salvarPerfil()">
+            <i class="fas fa-save"></i> Salvar Perfil
+        </button>
+    </div>
+
+    <!-- SISTEMA DE BUSCA AVANÇADA POR LOCALIDADE -->
+    <div class="card">
+        <h2><i class="fas fa-search-location"></i> Buscar Vagas por Localidade</h2>
+        <div class="busca-wrapper">
+            <input type="text" id="busca" placeholder="Cargo, palavra-chave ou região (ex: 'Auxiliar', 'SP', 'Nordeste')">
+            <button onclick="buscarVaga()">
+                <i class="fas fa-search"></i> Pesquisar
+            </button>
+        </div>
+        <p style="font-size: 12px; margin-top: 10px; color: #5680a7;"><i class="fas fa-check-circle"></i> Encontre vagas em todo Brasil: Norte, Nordeste, Centro-Oeste, Sudeste, Sul.</p>
+    </div>
+
+    <!-- VAGAS DISPONÍVEIS (BANCO DE DADOS COM LOCALIDADES BRASILEIRAS) -->
+    <div class="card">
+        <h2><i class="fas fa-bullhorn"></i> Oportunidades em Todo o Brasil</h2>
+        <div id="listaVagas">
+            <!-- As vagas serão injetadas via JS para manter sincronia com filtros -->
+        </div>
+    </div>
+
+    <!-- MINHAS CANDIDATURAS -->
+    <div class="card">
+        <h2><i class="fas fa-folder-open"></i> Minhas Candidaturas</h2>
+        <div id="minhasCandidaturas">
+            <div class="vazio-candidaturas">
+                <i class="fas fa-inbox"></i> Nenhuma candidatura enviada ainda.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="status">
+    <i class="fas fa-check-circle"></i> <span id="statusMsg">Pronto!</span>
+</div>
+
+<script>
+// -----------------------------------------------
+// BASE DE VAGAS COM DIVERSAS LOCALIDADES DO BRASIL
+// -----------------------------------------------
+const vagasData = [
+    { id: 1, titulo: "Auxiliar de Produção", salario: "R$ 2.200", empresa: "Indústria Brasil", localidade: "Manaus - AM", regiao: "Norte" },
+    { id: 2, titulo: "Atendente", salario: "R$ 1.850", empresa: "Loja Center", localidade: "Rio de Janeiro - RJ", regiao: "Sudeste" },
+    { id: 3, titulo: "Operador de Caixa", salario: "R$ 1.950", empresa: "Supermercado Ideal", localidade: "Belo Horizonte - MG", regiao: "Sudeste" },
+    { id: 4, titulo: "Analista de Vendas", salario: "R$ 3.200", empresa: "TechSolutions", localidade: "São Paulo - SP", regiao: "Sudeste" },
+    { id: 5, titulo: "Auxiliar Administrativo", salario: "R$ 2.100", empresa: "Grupo RBS", localidade: "Porto Alegre - RS", regiao: "Sul" },
+    { id: 6, titulo: "Técnico de Manutenção", salario: "R$ 2.800", empresa: "Energia Sul", localidade: "Curitiba - PR", regiao: "Sul" },
+    { id: 7, titulo: "Recepcionista", salario: "R$ 1.900", empresa: "Clínica Saúde Total", localidade: "Brasília - DF", regiao: "Centro-Oeste" },
+    { id: 8, titulo: "Vendedor Externo", salario: "R$ 2.400 + comissão", empresa: "Distribuidora Norte", localidade: "Belém - PA", regiao: "Norte" },
+    { id: 9, titulo: "Auxiliar de Cozinha", salario: "R$ 1.800", empresa: "Restaurante Sabor", localidade: "Salvador - BA", regiao: "Nordeste" },
+    { id: 10, titulo: "Motorista Entregador", salario: "R$ 2.600", empresa: "Logística Rápida", localidade: "Fortaleza - CE", regiao: "Nordeste" },
+    { id: 11, titulo: "Assistente Comercial", salario: "R$ 2.500", empresa: "Nova Era Comércio", localidade: "Goiânia - GO", regiao: "Centro-Oeste" },
+    { id: 12, titulo: "Técnico em Segurança", salario: "R$ 3.100", empresa: "SegWork", localidade: "Recife - PE", regiao: "Nordeste" },
+    { id: 13, titulo: "Operador de Empilhadeira", salario: "R$ 2.450", empresa: "Armazém Center", localidade: "Campinas - SP", regiao: "Sudeste" },
+    { id: 14, titulo: "Analista de RH", salario: "R$ 3.600", empresa: "People Gestão", localidade: "Florianópolis - SC", regiao: "Sul" }
+];
+
+let candidaturasEnviadas = [];    // armazenar objetos com vaga + localidade + timestamp
+let nomeCandidato = "";
+let emailCandidato = "";
+let telefoneCandidato = "";
+let curriculoTexto = "";
+let localidadeCandidato = "";
+
+// Função para atualizar contadores (vagas totais, empresas únicas, candidaturas)
+function atualizarDashboard() {
+    document.getElementById("totalVagas").innerText = vagasData.length;
+    const empresasUnicas = new Set(vagasData.map(v => v.empresa));
+    document.getElementById("empresas").innerText = empresasUnicas.size;
+    document.getElementById("candidaturas").innerText = candidaturasEnviadas.length;
+    // cidadesAtendidas é fixo 27 mas podemos deixar dinâmico baseado nas localidades presentes
+    const estadosUnicos = new Set(vagasData.map(v => v.localidade.split('-')[1]?.trim() || v.localidade));
+    document.getElementById("cidadesAtendidas").innerText = estadosUnicos.size > 0 ? estadosUnicos.size : 27;
+}
+
+// Renderizar lista de vagas com filtro (texto para busca por localidade, título, região)
+let filtroAtual = "";
+
+function renderizarVagas(filtro = "") {
+    const container = document.getElementById("listaVagas");
+    if (!container) return;
+    
+    let vagasFiltradas = vagasData;
+    if (filtro.trim() !== "") {
+        const termo = filtro.trim().toLowerCase();
+        vagasFiltradas = vagasData.filter(vaga => 
+            vaga.titulo.toLowerCase().includes(termo) || 
+            vaga.localidade.toLowerCase().includes(termo) ||
+            vaga.empresa.toLowerCase().includes(termo) ||
+            vaga.regiao.toLowerCase().includes(termo)
+        );
+    }
+    
+    if (vagasFiltradas.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:30px; background:#f8fcff; border-radius:28px;">
+            <i class="fas fa-map-marked-alt" style="font-size:2rem; color:#748ea1;"></i>
+            <p style="margin-top:12px;">Nenhuma vaga encontrada para "${filtro}".<br>Experimente outra palavra-chave ou cidade.</p>
+        </div>`;
+        return;
+    }
+    
+    container.innerHTML = vagasFiltradas.map(vaga => `
+        <div class="vaga" data-id="${vaga.id}">
+            <h3><i class="fas fa-badge"></i> ${vaga.titulo}</h3>
+            <p><i class="fas fa-money-bill-wave"></i> Salário: ${vaga.salario}</p>
+            <p><i class="fas fa-building"></i> ${vaga.empresa}</p>
+            <p><i class="fas fa-map-marker-alt"></i> ${vaga.localidade} <span class="regiao-badge"><i class="fas fa-globe"></i> ${vaga.regiao}</span></p>
+            <button onclick="candidatarParaVaga(${vaga.id})"><i class="fas fa-paper-plane"></i> Candidatar-se</button>
+        </div>
+    `).join('');
+}
+
+// Função para buscar (acionada pelo botão)
+function buscarVaga() {
+    const termoBusca = document.getElementById("busca").value;
+    filtroAtual = termoBusca;
+    renderizarVagas(filtroAtual);
+    mostrarStatus(`🔍 Pesquisa realizada: "${termoBusca || 'todas as vagas'}"`, "info");
+}
+
+// Candidatura principal - verifica se perfil foi preenchido minimamente
+function candidatarParaVaga(vagaId) {
+    const vagaEncontrada = vagasData.find(v => v.id === vagaId);
+    if (!vagaEncontrada) return;
+    
+    // Verifica se o candidato já salvou o nome
+    if (!nomeCandidato || nomeCandidato.trim() === "") {
+        mostrarStatus("⚠️ Por favor, preencha seu nome no perfil antes de se candidatar.", "error");
+        return;
+    }
+    
+    // Verificar duplicidade: Não permitir candidatura duplicada na mesma vaga
+    const jaCandidatado = candidaturasEnviadas.some(cand => cand.vagaId === vagaId);
+    if (jaCandidatado) {
+        mostrarStatus(`❌ Você já se candidatou para "${vagaEncontrada.titulo}" em ${vagaEncontrada.localidade}.`, "warn");
+        return;
+    }
+    
+    // registrar candidatura com informações completas
+    const novaCandidatura = {
+        id: Date.now(),
+        vagaId: vagaEncontrada.id,
+        tituloVaga: vagaEncontrada.titulo,
+        empresa: vagaEncontrada.empresa,
+        localidade: vagaEncontrada.localidade,
+        regiao: vagaEncontrada.regiao,
+        dataCandidatura: new Date().toLocaleDateString('pt-BR')
+    };
+    
+    candidaturasEnviadas.push(novaCandidatura);
+    atualizarDashboard();
+    renderizarMinhasCandidaturas();
+    mostrarStatus(`🎉 Candidatura enviada com sucesso para: ${vagaEncontrada.titulo} (${vagaEncontrada.localidade})`, "success");
+    
+    // Feedback adicional - opção de exibir no console amigável
+}
+
+// Renderizar lista de candidaturas do candidato com design moderno e localidades
+function renderizarMinhasCandidaturas() {
+    const containerCand = document.getElementById("minhasCandidaturas");
+    if (!containerCand) return;
+    
+    if (candidaturasEnviadas.length === 0) {
+        containerCand.innerHTML = `<div class="vazio-candidaturas">
+            <i class="fas fa-envelope-open-text"></i> Nenhuma candidatura enviada. Candidate-se às vagas acima!
+        </div>`;
+        return;
+    }
+    
+    containerCand.innerHTML = candidaturasEnviadas.map(cand => `
+        <div class="candidatura-item">
+            <div class="candidatura-nome">
+                <i class="fas fa-check-circle" style="color:#1e6fbf;"></i>
+                <strong>${cand.tituloVaga}</strong> - ${cand.empresa}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <span class="candidatura-local"><i class="fas fa-map-pin"></i> ${cand.localidade}</span>
+                <span style="font-size:0.7rem; background:#eef2fa; padding:4px 10px; border-radius:40px;"><i class="far fa-calendar-alt"></i> ${cand.dataCandidatura}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Salvar perfil do candidato com validação e armazenamento
+function salvarPerfil() {
+    const nomeInput = document.getElementById("nome").value.trim();
+    const emailInput = document.getElementById("email").value.trim();
+    const telefoneInput = document.getElementById("telefone").value.trim();
+    const curriculoInput = document.getElementById("curriculo").value.trim();
+    const localidadeInput = document.getElementById("localidade").value.trim();
+    
+    if (nomeInput === "") {
+        mostrarStatus("❗ Preencha seu nome completo para salvar o perfil.", "error");
+        return;
+    }
+    
+    nomeCandidato = nomeInput;
+    emailCandidato = emailInput;
+    telefoneCandidato = telefoneInput;
+    curriculoTexto = curriculoInput;
+    localidadeCandidato = localidadeInput || "Não informada";
+    
+    mostrarStatus(`✅ Perfil salvo! Bem-vindo(a), ${nomeCandidato}. Agora você pode se candidatar às vagas em todo Brasil.`, "success");
+    
+    // opcional: exibir resumo no console sem comprometer
+    
